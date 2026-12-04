@@ -1,0 +1,102 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.IO;
+using Microsoft.Data.SqlClient;
+    
+namespace LostandFoundProject.USER_DASHBOARD
+{
+    public partial class SubmitClaimView : UserControl
+    {
+        public SubmitClaimView()
+        {
+            InitializeComponent();
+        }
+        public void LoadItemDetails(string itemCode, string itemName, string category, string location, DateTime dateFound, string description, string photoPath)
+        {
+            // Match these control names to your TextBoxes and PictureBox in SubmitClaimView.cs [Design]
+            txtItemID.Text = itemCode;
+            txtItemName.Text = itemName;
+            txtCategory.Text = category;
+            txtLocation.Text = location;
+            txtDate.Text = dateFound.ToString("MMM dd, yyyy");
+            txtDescription.Text = description;
+
+            if (!string.IsNullOrEmpty(photoPath) && File.Exists(photoPath))
+            {
+                picItemImage.Image = Image.FromFile(photoPath);
+                picItemImage.SizeMode = PictureBoxSizeMode.Zoom;
+            }
+        }
+        private string connString = @"Data Source=DESKTOP-R6BHOJE\SQLEXPRESS;Initial Catalog=LostandFoundDB;Integrated Security=True;TrustServerCertificate=True;";
+        private string proofPhotoPath = string.Empty;
+
+        private void picProof_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog ofd = new OpenFileDialog())
+            {
+                ofd.Title = "Upload Proof of Ownership";
+                ofd.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
+
+                if (ofd.ShowDialog() == DialogResult.OK)
+                {
+                    proofPhotoPath = ofd.FileName;
+                }
+            }
+        }
+        private void btnSubmitClaim_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtItemID.Text))
+            {
+                MessageBox.Show("Please select an item from the Dashboard first.", "Missing Item", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtFullName.Text) || string.IsNullOrWhiteSpace(txtEmail.Text) || string.IsNullOrWhiteSpace(txtContactNumber.Text))
+            {
+                MessageBox.Show("Please complete your Full Name, Email Address, and Contact Number.", "Missing Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connString))
+                {
+                    string query = @"INSERT INTO Claims (ItemCode, ItemName, ClaimantName, EmailAddress, ContactNumber, ProofPhotoPath, Status)
+                             VALUES (@ItemCode, @ItemName, @ClaimantName, @EmailAddress, @ContactNumber, @ProofPhotoPath, 'Pending')";
+
+                    using (SqlCommand cmd = new SqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@ItemCode", txtItemID.Text.Trim());
+                        cmd.Parameters.AddWithValue("@ItemName", txtItemName.Text.Trim());
+                        cmd.Parameters.AddWithValue("@ClaimantName", txtFullName.Text.Trim());
+                        cmd.Parameters.AddWithValue("@EmailAddress", txtEmail.Text.Trim());
+                        cmd.Parameters.AddWithValue("@ContactNumber", txtContactNumber.Text.Trim());
+                        cmd.Parameters.AddWithValue("@ProofPhotoPath", string.IsNullOrEmpty(proofPhotoPath) ? (object)DBNull.Value : proofPhotoPath);
+
+                        conn.Open();
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+
+                // Return to the User Dashboard
+                if (this.FindForm() is User_dashboard parentDashboard)
+                {
+                    parentDashboard.LoadPage(new mainUserDashboard());
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error submitting claim: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        
+    }
+}
