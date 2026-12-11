@@ -31,17 +31,17 @@
             this.label1 = new System.Windows.Forms.Label();
             this.pnlPostedItems = new System.Windows.Forms.Panel();
             this.flpPostedItems = new System.Windows.Forms.FlowLayoutPanel();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.txtSearch = new LostandFoundProject.PlaceHolderText();
+            this.cmbCat = new System.Windows.Forms.ComboBox();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.pnlMyClaims = new System.Windows.Forms.Panel();
             this.flpMyClaims = new System.Windows.Forms.FlowLayoutPanel();
-            this.button1 = new System.Windows.Forms.Button();
+            this.btnFind = new System.Windows.Forms.Button();
             this.label8 = new System.Windows.Forms.Label();
             this.llblView = new System.Windows.Forms.LinkLabel();
             this.label4 = new System.Windows.Forms.Label();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
+            this.txtSearch = new LostandFoundProject.PlaceHolderText();
             this.pnlPostedItems.SuspendLayout();
             this.pnlMyClaims.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
@@ -63,7 +63,7 @@
             this.pnlPostedItems.BackColor = System.Drawing.Color.White;
             this.pnlPostedItems.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlPostedItems.Controls.Add(this.flpPostedItems);
-            this.pnlPostedItems.Controls.Add(this.comboBox1);
+            this.pnlPostedItems.Controls.Add(this.cmbCat);
             this.pnlPostedItems.Controls.Add(this.txtSearch);
             this.pnlPostedItems.Controls.Add(this.label3);
             this.pnlPostedItems.Controls.Add(this.label2);
@@ -80,23 +80,15 @@
             this.flpPostedItems.Size = new System.Drawing.Size(605, 415);
             this.flpPostedItems.TabIndex = 4;
             // 
-            // comboBox1
+            // cmbCat
             // 
-            this.comboBox1.ForeColor = System.Drawing.Color.Gray;
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(492, 18);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(120, 21);
-            this.comboBox1.TabIndex = 3;
-            // 
-            // txtSearch
-            // 
-            this.txtSearch.ForeColor = System.Drawing.Color.Gray;
-            this.txtSearch.Location = new System.Drawing.Point(354, 18);
-            this.txtSearch.Name = "txtSearch";
-            this.txtSearch.PlaceholderText = "Search items";
-            this.txtSearch.Size = new System.Drawing.Size(120, 20);
-            this.txtSearch.TabIndex = 2;
+            this.cmbCat.ForeColor = System.Drawing.Color.Gray;
+            this.cmbCat.FormattingEnabled = true;
+            this.cmbCat.Location = new System.Drawing.Point(492, 18);
+            this.cmbCat.Name = "cmbCat";
+            this.cmbCat.Size = new System.Drawing.Size(120, 21);
+            this.cmbCat.TabIndex = 3;
+            this.cmbCat.SelectedIndexChanged += new System.EventHandler(this.cmbCat_SelectedIndexChanged);
             // 
             // label3
             // 
@@ -125,7 +117,7 @@
             this.pnlMyClaims.BackColor = System.Drawing.Color.White;
             this.pnlMyClaims.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlMyClaims.Controls.Add(this.flpMyClaims);
-            this.pnlMyClaims.Controls.Add(this.button1);
+            this.pnlMyClaims.Controls.Add(this.btnFind);
             this.pnlMyClaims.Controls.Add(this.label8);
             this.pnlMyClaims.Controls.Add(this.llblView);
             this.pnlMyClaims.Controls.Add(this.label4);
@@ -146,18 +138,20 @@
             this.flpMyClaims.TabIndex = 7;
             this.flpMyClaims.WrapContents = false;
             // 
-            // button1
+            // btnFind
             // 
-            this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(118)))), ((int)(((byte)(78)))));
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.ForeColor = System.Drawing.Color.White;
-            this.button1.Location = new System.Drawing.Point(16, 297);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(270, 36);
-            this.button1.TabIndex = 6;
-            this.button1.Text = "Submit a Claim";
-            this.button1.UseVisualStyleBackColor = false;
+            this.btnFind.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(118)))), ((int)(((byte)(78)))));
+            this.btnFind.FlatAppearance.BorderSize = 0;
+            this.btnFind.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnFind.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnFind.ForeColor = System.Drawing.Color.White;
+            this.btnFind.Location = new System.Drawing.Point(16, 297);
+            this.btnFind.Name = "btnFind";
+            this.btnFind.Size = new System.Drawing.Size(270, 36);
+            this.btnFind.TabIndex = 6;
+            this.btnFind.Text = "Find Items";
+            this.btnFind.UseVisualStyleBackColor = false;
+            this.btnFind.Click += new System.EventHandler(this.btnFind_Click);
             // 
             // label8
             // 
@@ -202,6 +196,16 @@
             this.pictureBox3.TabIndex = 34;
             this.pictureBox3.TabStop = false;
             // 
+            // txtSearch
+            // 
+            this.txtSearch.ForeColor = System.Drawing.Color.Gray;
+            this.txtSearch.Location = new System.Drawing.Point(354, 18);
+            this.txtSearch.Name = "txtSearch";
+            this.txtSearch.PlaceholderText = "Search items";
+            this.txtSearch.Size = new System.Drawing.Size(120, 20);
+            this.txtSearch.TabIndex = 2;
+            this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged_1);
+            // 
             // mainUserDashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -231,12 +235,12 @@
         private LostandFoundProject.PlaceHolderText txtSearch;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.ComboBox comboBox1;
+        private System.Windows.Forms.ComboBox cmbCat;
         private System.Windows.Forms.FlowLayoutPanel flpPostedItems;
         private System.Windows.Forms.Panel pnlMyClaims;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.LinkLabel llblView;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btnFind;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.FlowLayoutPanel flpMyClaims;
     }

@@ -127,7 +127,7 @@
             this.btnGenerate.Name = "btnGenerate";
             this.btnGenerate.Size = new System.Drawing.Size(165, 40);
             this.btnGenerate.TabIndex = 13;
-            this.btnGenerate.Text = "Generate image";
+            this.btnGenerate.Text = "Show items";
             this.btnGenerate.UseVisualStyleBackColor = false;
             this.btnGenerate.Click += new System.EventHandler(this.btnGenerate_Click);
             // 
@@ -171,6 +171,7 @@
             // 
             // txtDescription
             // 
+            this.txtDescription.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtDescription.Location = new System.Drawing.Point(16, 51);
             this.txtDescription.Multiline = true;
             this.txtDescription.Name = "txtDescription";
@@ -223,7 +224,7 @@
             // lblMatch4Pct
             // 
             this.lblMatch4Pct.AutoSize = true;
-            this.lblMatch4Pct.Location = new System.Drawing.Point(76, 18);
+            this.lblMatch4Pct.Location = new System.Drawing.Point(98, 18);
             this.lblMatch4Pct.Name = "lblMatch4Pct";
             this.lblMatch4Pct.Size = new System.Drawing.Size(77, 15);
             this.lblMatch4Pct.TabIndex = 5;
@@ -252,7 +253,7 @@
             // lblMatch3Pct
             // 
             this.lblMatch3Pct.AutoSize = true;
-            this.lblMatch3Pct.Location = new System.Drawing.Point(76, 18);
+            this.lblMatch3Pct.Location = new System.Drawing.Point(95, 18);
             this.lblMatch3Pct.Name = "lblMatch3Pct";
             this.lblMatch3Pct.Size = new System.Drawing.Size(77, 15);
             this.lblMatch3Pct.TabIndex = 5;
@@ -281,7 +282,7 @@
             // lblMatch2Pct
             // 
             this.lblMatch2Pct.AutoSize = true;
-            this.lblMatch2Pct.Location = new System.Drawing.Point(76, 18);
+            this.lblMatch2Pct.Location = new System.Drawing.Point(97, 18);
             this.lblMatch2Pct.Name = "lblMatch2Pct";
             this.lblMatch2Pct.Size = new System.Drawing.Size(77, 15);
             this.lblMatch2Pct.TabIndex = 5;
@@ -310,7 +311,7 @@
             // lblMatch1Pct
             // 
             this.lblMatch1Pct.AutoSize = true;
-            this.lblMatch1Pct.Location = new System.Drawing.Point(76, 18);
+            this.lblMatch1Pct.Location = new System.Drawing.Point(97, 18);
             this.lblMatch1Pct.Name = "lblMatch1Pct";
             this.lblMatch1Pct.Size = new System.Drawing.Size(77, 15);
             this.lblMatch1Pct.TabIndex = 5;

@@ -26,24 +26,23 @@ namespace LostandFoundProject
         public AiAssisstant()
         {
             InitializeComponent();
-            cmbCategory.Items.AddRange(new object[] {
-                "Electronics & Gadgets",
-                "Wallets & Bags",
-                "Keys & IDs",
-                "Clothing & Accessories",
-                "Books & Stationery",
-                "Other"
-            });
-            picOption1.Click += (s, e) => SelectSketchOption(1, picOption1);
-            picOption2.Click += (s, e) => SelectSketchOption(2, picOption2);
-            picOption3.Click += (s, e) => SelectSketchOption(3, picOption3);
-            picOption4.Click += (s, e) => SelectSketchOption(4, picOption4);
 
-            // Wire up clicks on the 4 closest match cards (and their inner labels)
-            WireMatchCardClick(pnlMatch1, 0);
-            WireMatchCardClick(pnlMatch2, 1);
-            WireMatchCardClick(pnlMatch3, 2);
-            WireMatchCardClick(pnlMatch4, 3);
+            cmbCategory.Items.AddRange(new object[]
+            {
+                "Electronics & Gadgets", "Wallets & Bags", "IDs & Cards", "Keys & Keychains", "Clothing & Footwear", "Jewelry & Accessories",
+            "Books & School Supplies", "Documents & Papers", "Personal Items", "Sports & Musical Gea", "Others"
+            });
+
+
+            picOption1.Cursor = Cursors.Hand;
+            picOption2.Cursor = Cursors.Hand;
+            picOption3.Cursor = Cursors.Hand;
+            picOption4.Cursor = Cursors.Hand;
+
+            picOption1.Click += (s, e) => { SelectSketchOption(1, picOption1); SelectMatchCard(0); };
+            picOption2.Click += (s, e) => { SelectSketchOption(2, picOption2); SelectMatchCard(1); };
+            picOption3.Click += (s, e) => { SelectSketchOption(3, picOption3); SelectMatchCard(2); };
+            picOption4.Click += (s, e) => { SelectSketchOption(4, picOption4); SelectMatchCard(3); };
         }
             private void WireMatchCardClick(Panel card, int index)
             {
@@ -411,7 +410,7 @@ namespace LostandFoundProject
         {
             if (string.IsNullOrEmpty(selectedMatchItemCode))
             {
-                MessageBox.Show("Please generate matches and select an item first.", "No Item Selected", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Please click 'Show items' and select one of the matched items first.", "No Item Selected", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
