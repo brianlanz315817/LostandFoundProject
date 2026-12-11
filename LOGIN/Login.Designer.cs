@@ -48,6 +48,7 @@
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
+            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
             // 
             // panel1
             // 
@@ -60,6 +61,7 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(602, 719);
             this.panel1.TabIndex = 1;
+            this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
             // label3
             // 
@@ -72,6 +74,7 @@
             this.label3.TabIndex = 3;
             this.label3.Text = "FIND. RETURN. REUNITE.";
             this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label3.Click += new System.EventHandler(this.label3_Click);
             // 
             // label1
             // 
@@ -83,6 +86,7 @@
             this.label1.TabIndex = 1;
             this.label1.Text = "LOST AND FOUND";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // label2
             // 
@@ -93,6 +97,7 @@
             this.label2.TabIndex = 2;
             this.label2.Text = "MANAGEMENT SYSTEM";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label2.Click += new System.EventHandler(this.label2_Click);
             // 
             // pnlMainLogin
             // 
@@ -101,6 +106,7 @@
             this.pnlMainLogin.Name = "pnlMainLogin";
             this.pnlMainLogin.Size = new System.Drawing.Size(663, 719);
             this.pnlMainLogin.TabIndex = 41;
+            this.pnlMainLogin.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlMainLogin_Paint);
             // 
             // Login
             // 
