@@ -56,5 +56,15 @@ namespace LostandFoundProject.USER_DASHBOARD
         {
             LoadPage(new SubmitClaimView());
         }
+
+        private void btnFoundItem_Click(object sender, EventArgs e)
+        {
+            myClaims claimsPage = new myClaims();
+            claimsPage.Dock = DockStyle.Fill;
+
+            // Replace 'pnlMainContent' with the actual Name of your white panel on the right
+            pnlUserContent.Controls.Clear();
+            pnlUserContent.Controls.Add(claimsPage);
+        }
     }
 }

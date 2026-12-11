@@ -393,6 +393,7 @@
             // picProof
             // 
             this.picProof.BackColor = System.Drawing.Color.MintCream;
+            this.picProof.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.picProof.Location = new System.Drawing.Point(18, 235);
             this.picProof.Name = "picProof";
             this.picProof.Size = new System.Drawing.Size(339, 127);

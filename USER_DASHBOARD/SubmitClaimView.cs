@@ -109,5 +109,7 @@ namespace LostandFoundProject.USER_DASHBOARD
             picProof.BackgroundImage = null;
             proofPhotoPath = string.Empty;
         }
+
+        
     }
 }

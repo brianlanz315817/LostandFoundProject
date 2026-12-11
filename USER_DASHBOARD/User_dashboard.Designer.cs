@@ -152,6 +152,7 @@
             this.btnFoundItem.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnFoundItem.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnFoundItem.UseVisualStyleBackColor = false;
+            this.btnFoundItem.Click += new System.EventHandler(this.btnFoundItem_Click);
             // 
             // btnClaimingItem
             // 
