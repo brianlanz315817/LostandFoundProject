@@ -21,6 +21,72 @@ namespace LostandFoundProject.USER_DASHBOARD
             txtEmail.Text = UserSession.Email ?? "";
             txtContactNumber.Text = UserSession.ContactNumber ?? "";
         }
+        public SubmitClaimView(string preselectedItemCode) : this()
+        {
+            if (string.IsNullOrWhiteSpace(preselectedItemCode)) return;
+
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connString))
+                {
+                    string query = "SELECT * FROM LostItems WHERE ItemCode = @ItemCode";
+                    using (SqlCommand cmd = new SqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@ItemCode", preselectedItemCode);
+                        conn.Open();
+
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                string itemCode = reader["ItemCode"].ToString();
+                                string itemName = reader["ItemName"].ToString();
+                                string category = reader["Category"] == DBNull.Value ? "" : reader["Category"].ToString();
+                                string location = reader["LocationFound"] == DBNull.Value ? "" : reader["LocationFound"].ToString();
+                                
+                                string description = reader["Description"] == DBNull.Value ? "" : reader["Description"].ToString();
+
+
+                                // Safely detect whether your photo column is PhotoPath or ImagePath
+                                DateTime dateFound = DateTime.Now;
+                                for (int i = 0; i < reader.FieldCount; i++)
+                                {
+                                    string col = reader.GetName(i);
+                                    if (col.Equals("DateFound", StringComparison.OrdinalIgnoreCase) ||
+                                        col.Equals("DateReported", StringComparison.OrdinalIgnoreCase) ||
+                                        col.Equals("DateSubmitted", StringComparison.OrdinalIgnoreCase) ||
+                                        col.Equals("DatePosted", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        if (reader[col] != DBNull.Value)
+                                            dateFound = Convert.ToDateTime(reader[col]);
+                                        break;
+                                    }
+                                }
+
+                                string photoPath = string.Empty;
+                                for (int i = 0; i < reader.FieldCount; i++)
+                                {
+                                    string col = reader.GetName(i);
+                                    if (col.Equals("PhotoPath", StringComparison.OrdinalIgnoreCase) ||
+                                        col.Equals("ImagePath", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        photoPath = reader[col] == DBNull.Value ? "" : reader[col].ToString();
+                                        break;
+                                    }
+                                }
+
+                                LoadItemDetails(itemCode, itemName, category, location, dateFound, description, photoPath);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading item details: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
         public void LoadItemDetails(string itemCode, string itemName, string category, string location, DateTime dateFound, string description, string photoPath)
         {
             // Match these control names to your TextBoxes and PictureBox in SubmitClaimView.cs [Design]

@@ -66,5 +66,14 @@ namespace LostandFoundProject.USER_DASHBOARD
             pnlUserContent.Controls.Clear();
             pnlUserContent.Controls.Add(claimsPage);
         }
+
+        private void btnAIAssisstant_Click(object sender, EventArgs e)
+        {
+            AiAssisstant aiPage = new AiAssisstant();
+            aiPage.Dock = DockStyle.Fill;
+
+            pnlUserContent.Controls.Clear();
+            pnlUserContent.Controls.Add(aiPage);
+        }
     }
 }

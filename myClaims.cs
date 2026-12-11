@@ -14,6 +14,7 @@ namespace LostandFoundProject
 {
     public partial class myClaims : UserControl
     {
+        
         private int selectedClaimId = 0;
         public event EventHandler CardClicked;
         public myClaims()

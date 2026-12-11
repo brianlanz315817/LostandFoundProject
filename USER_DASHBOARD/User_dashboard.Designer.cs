@@ -33,7 +33,7 @@
             this.label19 = new System.Windows.Forms.Label();
             this.btnLogout = new System.Windows.Forms.Button();
             this.btnReports = new System.Windows.Forms.Button();
-            this.btnVerifications = new System.Windows.Forms.Button();
+            this.btnAIAssisstant = new System.Windows.Forms.Button();
             this.btnMyClaims = new System.Windows.Forms.Button();
             this.btnClaimingItem = new System.Windows.Forms.Button();
             this.btnDashboard = new System.Windows.Forms.Button();
@@ -50,7 +50,7 @@
             this.pnlSidebar.Controls.Add(this.label19);
             this.pnlSidebar.Controls.Add(this.btnLogout);
             this.pnlSidebar.Controls.Add(this.btnReports);
-            this.pnlSidebar.Controls.Add(this.btnVerifications);
+            this.pnlSidebar.Controls.Add(this.btnAIAssisstant);
             this.pnlSidebar.Controls.Add(this.btnMyClaims);
             this.pnlSidebar.Controls.Add(this.btnClaimingItem);
             this.pnlSidebar.Controls.Add(this.btnDashboard);
@@ -115,24 +115,25 @@
             this.btnReports.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnReports.UseVisualStyleBackColor = false;
             // 
-            // btnVerifications
+            // btnAIAssisstant
             // 
-            this.btnVerifications.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(61)))), ((int)(((byte)(46)))));
-            this.btnVerifications.FlatAppearance.BorderSize = 0;
-            this.btnVerifications.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnVerifications.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnVerifications.ForeColor = System.Drawing.Color.White;
-            this.btnVerifications.Image = global::LostandFoundProject.Properties.Resources.search;
-            this.btnVerifications.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnVerifications.Location = new System.Drawing.Point(0, 421);
-            this.btnVerifications.Name = "btnVerifications";
-            this.btnVerifications.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
-            this.btnVerifications.Size = new System.Drawing.Size(220, 45);
-            this.btnVerifications.TabIndex = 4;
-            this.btnVerifications.Text = "   Verifications";
-            this.btnVerifications.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnVerifications.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnVerifications.UseVisualStyleBackColor = false;
+            this.btnAIAssisstant.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(61)))), ((int)(((byte)(46)))));
+            this.btnAIAssisstant.FlatAppearance.BorderSize = 0;
+            this.btnAIAssisstant.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAIAssisstant.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAIAssisstant.ForeColor = System.Drawing.Color.White;
+            this.btnAIAssisstant.Image = global::LostandFoundProject.Properties.Resources.search;
+            this.btnAIAssisstant.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnAIAssisstant.Location = new System.Drawing.Point(0, 421);
+            this.btnAIAssisstant.Name = "btnAIAssisstant";
+            this.btnAIAssisstant.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
+            this.btnAIAssisstant.Size = new System.Drawing.Size(220, 45);
+            this.btnAIAssisstant.TabIndex = 4;
+            this.btnAIAssisstant.Text = "   AI Assisstant";
+            this.btnAIAssisstant.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnAIAssisstant.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnAIAssisstant.UseVisualStyleBackColor = false;
+            this.btnAIAssisstant.Click += new System.EventHandler(this.btnAIAssisstant_Click);
             // 
             // btnMyClaims
             // 
@@ -237,7 +238,7 @@
         private System.Windows.Forms.Label label19;
         private System.Windows.Forms.Button btnLogout;
         private System.Windows.Forms.Button btnReports;
-        private System.Windows.Forms.Button btnVerifications;
+        private System.Windows.Forms.Button btnAIAssisstant;
         private System.Windows.Forms.Button btnMyClaims;
         private System.Windows.Forms.Button btnClaimingItem;
         private System.Windows.Forms.Button btnDashboard;

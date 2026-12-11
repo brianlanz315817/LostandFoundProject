@@ -168,6 +168,12 @@
     <Compile Include="ADMIN_DASHBOARD\RequestInfocs.Designer.cs">
       <DependentUpon>RequestInfocs.cs</DependentUpon>
     </Compile>
+    <Compile Include="AiAssisstant.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="AiAssisstant.Designer.cs">
+      <DependentUpon>AiAssisstant.cs</DependentUpon>
+    </Compile>
     <Compile Include="LOGIN\Login.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -271,6 +277,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ADMIN_DASHBOARD\RequestInfocs.resx">
       <DependentUpon>RequestInfocs.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AiAssisstant.resx">
+      <DependentUpon>AiAssisstant.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="LOGIN\Login.resx">
       <DependentUpon>Login.cs</DependentUpon>
