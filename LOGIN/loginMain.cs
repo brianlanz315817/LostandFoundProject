@@ -41,7 +41,7 @@ namespace LostandFoundProject
                 return;
             }
 
-            string connString = @"Data Source=DESKTOP-R6BHOJE\SQLEXPRESS;Initial Catalog=LostandFoundDB;Integrated Security=True;TrustServerCertificate=True;";
+            string connString = @"Data Source=.\SQLEXPRESS02;Initial Catalog=LostandFound_Clone;Integrated Security=True;TrustServerCertificate=True;";
 
             try
             {

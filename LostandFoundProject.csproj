@@ -156,6 +156,12 @@
     <Compile Include="ADMIN_DASHBOARD\FoundItems.Designer.cs">
       <DependentUpon>FoundItems.cs</DependentUpon>
     </Compile>
+    <Compile Include="ADMIN_DASHBOARD\ReportAbuse.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ADMIN_DASHBOARD\ReportAbuse.Designer.cs">
+      <DependentUpon>ReportAbuse.cs</DependentUpon>
+    </Compile>
     <Compile Include="ADMIN_DASHBOARD\RequestInfocs.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -233,6 +239,12 @@
     <Compile Include="USER_DASHBOARD\PostedItemCard.Designer.cs">
       <DependentUpon>PostedItemCard.cs</DependentUpon>
     </Compile>
+    <Compile Include="USER_DASHBOARD\UserReportAbuse.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="USER_DASHBOARD\UserReportAbuse.Designer.cs">
+      <DependentUpon>UserReportAbuse.cs</DependentUpon>
+    </Compile>
     <Compile Include="USER_DASHBOARD\User_dashboard.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -253,6 +265,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ADMIN_DASHBOARD\FoundItems.resx">
       <DependentUpon>FoundItems.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ADMIN_DASHBOARD\ReportAbuse.resx">
+      <DependentUpon>ReportAbuse.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ADMIN_DASHBOARD\RequestInfocs.resx">
       <DependentUpon>RequestInfocs.cs</DependentUpon>
@@ -299,6 +314,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="USER_DASHBOARD\PostedItemCard.resx">
       <DependentUpon>PostedItemCard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="USER_DASHBOARD\UserReportAbuse.resx">
+      <DependentUpon>UserReportAbuse.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="USER_DASHBOARD\User_dashboard.resx">
       <DependentUpon>User_dashboard.cs</DependentUpon>
