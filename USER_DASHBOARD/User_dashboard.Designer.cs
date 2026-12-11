@@ -34,7 +34,7 @@
             this.btnLogout = new System.Windows.Forms.Button();
             this.btnReports = new System.Windows.Forms.Button();
             this.btnVerifications = new System.Windows.Forms.Button();
-            this.btnFoundItem = new System.Windows.Forms.Button();
+            this.btnMyClaims = new System.Windows.Forms.Button();
             this.btnClaimingItem = new System.Windows.Forms.Button();
             this.btnDashboard = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
@@ -51,7 +51,7 @@
             this.pnlSidebar.Controls.Add(this.btnLogout);
             this.pnlSidebar.Controls.Add(this.btnReports);
             this.pnlSidebar.Controls.Add(this.btnVerifications);
-            this.pnlSidebar.Controls.Add(this.btnFoundItem);
+            this.pnlSidebar.Controls.Add(this.btnMyClaims);
             this.pnlSidebar.Controls.Add(this.btnClaimingItem);
             this.pnlSidebar.Controls.Add(this.btnDashboard);
             this.pnlSidebar.Controls.Add(this.pictureBox1);
@@ -134,25 +134,25 @@
             this.btnVerifications.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnVerifications.UseVisualStyleBackColor = false;
             // 
-            // btnFoundItem
+            // btnMyClaims
             // 
-            this.btnFoundItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(61)))), ((int)(((byte)(46)))));
-            this.btnFoundItem.FlatAppearance.BorderSize = 0;
-            this.btnFoundItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnFoundItem.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnFoundItem.ForeColor = System.Drawing.Color.White;
-            this.btnFoundItem.Image = global::LostandFoundProject.Properties.Resources.folder;
-            this.btnFoundItem.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnFoundItem.Location = new System.Drawing.Point(0, 362);
-            this.btnFoundItem.Name = "btnFoundItem";
-            this.btnFoundItem.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
-            this.btnFoundItem.Size = new System.Drawing.Size(220, 45);
-            this.btnFoundItem.TabIndex = 3;
-            this.btnFoundItem.Text = "     Found Items";
-            this.btnFoundItem.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnFoundItem.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnFoundItem.UseVisualStyleBackColor = false;
-            this.btnFoundItem.Click += new System.EventHandler(this.btnFoundItem_Click);
+            this.btnMyClaims.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(61)))), ((int)(((byte)(46)))));
+            this.btnMyClaims.FlatAppearance.BorderSize = 0;
+            this.btnMyClaims.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMyClaims.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnMyClaims.ForeColor = System.Drawing.Color.White;
+            this.btnMyClaims.Image = global::LostandFoundProject.Properties.Resources.folder;
+            this.btnMyClaims.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnMyClaims.Location = new System.Drawing.Point(0, 362);
+            this.btnMyClaims.Name = "btnMyClaims";
+            this.btnMyClaims.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
+            this.btnMyClaims.Size = new System.Drawing.Size(220, 45);
+            this.btnMyClaims.TabIndex = 3;
+            this.btnMyClaims.Text = "     My Claims";
+            this.btnMyClaims.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnMyClaims.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnMyClaims.UseVisualStyleBackColor = false;
+            this.btnMyClaims.Click += new System.EventHandler(this.btnFoundItem_Click);
             // 
             // btnClaimingItem
             // 
@@ -238,7 +238,7 @@
         private System.Windows.Forms.Button btnLogout;
         private System.Windows.Forms.Button btnReports;
         private System.Windows.Forms.Button btnVerifications;
-        private System.Windows.Forms.Button btnFoundItem;
+        private System.Windows.Forms.Button btnMyClaims;
         private System.Windows.Forms.Button btnClaimingItem;
         private System.Windows.Forms.Button btnDashboard;
         private System.Windows.Forms.PictureBox pictureBox1;

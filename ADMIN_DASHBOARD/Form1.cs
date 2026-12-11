@@ -94,6 +94,12 @@ namespace LostandFoundProject
             LoadView(new Logout(), btnLogout);
         }
 
-        
+        private void btnReports_Click(object sender, EventArgs e)
+        {
+
+            LoadView(new USER_DASHBOARD.UserReportAbuse(), btnReports);
+
+                
+        }
     }
 }

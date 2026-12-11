@@ -36,7 +36,7 @@ namespace LostandFoundProject
             LoadYourClaims();
             
         }
-        private string connString = @"Data Source=.\SQLEXPRESS02;Initial Catalog=LostandFound_Clone;Integrated Security=True;TrustServerCertificate=True;";
+        private string connString = @"Data Source=DESKTOP-R6BHOJE\SQLEXPRESS;Initial Catalog=LostandFoundDB_Clone;Integrated Security=True;TrustServerCertificate=True;";
         public void LoadYourClaims()
         {flpMessages.Visible = true;
             txtReply.Visible = true;

@@ -37,7 +37,7 @@ namespace LostandFoundProject.USER_DASHBOARD
                 picItemImage.SizeMode = PictureBoxSizeMode.Zoom;
             }
         }
-        private string connString = @"Data Source=.\SQLEXPRESS02;Initial Catalog=LostandFound_Clone;Integrated Security=True;TrustServerCertificate=True;";
+        private string connString = @"Data Source=DESKTOP-R6BHOJE\SQLEXPRESS;Initial Catalog=LostandFoundDB_Clone;Integrated Security=True;TrustServerCertificate=True;";
         private string proofPhotoPath = string.Empty;
 
         private void picProof_Click(object sender, EventArgs e)

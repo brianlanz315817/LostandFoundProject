@@ -180,7 +180,7 @@
             // 
             this.btnBack.ForeColor = System.Drawing.SystemColors.ControlText;
             this.btnBack.Image = global::LostandFoundProject.Properties.Resources.icons8_back_48_1_;
-            this.btnBack.Location = new System.Drawing.Point(781, 23);
+            this.btnBack.Location = new System.Drawing.Point(798, 23);
             this.btnBack.Name = "btnBack";
             this.btnBack.Size = new System.Drawing.Size(42, 35);
             this.btnBack.TabIndex = 40;
@@ -199,7 +199,6 @@
             this.Controls.Add(this.label2);
             this.Name = "RequestInfocs";
             this.Size = new System.Drawing.Size(1280, 760);
-
             this.pnlAdminClaimDetails.ResumeLayout(false);
             this.pnlAdminClaimDetails.PerformLayout();
             this.pnlAdminPendingClaims.ResumeLayout(false);
