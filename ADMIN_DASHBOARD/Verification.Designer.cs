@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panel1 = new System.Windows.Forms.Panel();
             this.dtgClaims = new System.Windows.Forms.DataGridView();
             this.ClaimId = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -47,12 +47,12 @@
             this.button13 = new System.Windows.Forms.Button();
             this.button14 = new System.Windows.Forms.Button();
             this.button15 = new System.Windows.Forms.Button();
-            this.txtItem = new System.Windows.Forms.TextBox();
-            this.txtClaimnant = new System.Windows.Forms.TextBox();
             this.pnlClaims = new System.Windows.Forms.Panel();
-            this.txtProof = new System.Windows.Forms.TextBox();
             this.picClaimProof = new System.Windows.Forms.PictureBox();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
+            this.txtProof = new LostandFoundProject.PlaceHolderText();
+            this.txtClaimnant = new LostandFoundProject.PlaceHolderText();
+            this.txtItem = new LostandFoundProject.PlaceHolderText();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgClaims)).BeginInit();
             this.pnlClaims.SuspendLayout();
@@ -78,14 +78,14 @@
             this.dtgClaims.AllowUserToAddRows = false;
             this.dtgClaims.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dtgClaims.BackgroundColor = System.Drawing.Color.White;
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtgClaims.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtgClaims.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dtgClaims.ColumnHeadersHeight = 40;
             this.dtgClaims.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.ClaimId,
@@ -270,22 +270,7 @@
             this.button15.TabIndex = 10;
             this.button15.Text = "Request More Info ";
             this.button15.UseVisualStyleBackColor = false;
-            // 
-            // txtItem
-            // 
-            this.txtItem.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtItem.Location = new System.Drawing.Point(357, 94);
-            this.txtItem.Name = "txtItem";
-            this.txtItem.Size = new System.Drawing.Size(228, 25);
-            this.txtItem.TabIndex = 11;
-            // 
-            // txtClaimnant
-            // 
-            this.txtClaimnant.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtClaimnant.Location = new System.Drawing.Point(357, 136);
-            this.txtClaimnant.Name = "txtClaimnant";
-            this.txtClaimnant.Size = new System.Drawing.Size(228, 25);
-            this.txtClaimnant.TabIndex = 12;
+            this.button15.Click += new System.EventHandler(this.button15_Click);
             // 
             // pnlClaims
             // 
@@ -307,14 +292,6 @@
             this.pnlClaims.Size = new System.Drawing.Size(903, 265);
             this.pnlClaims.TabIndex = 29;
             // 
-            // txtProof
-            // 
-            this.txtProof.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtProof.Location = new System.Drawing.Point(357, 179);
-            this.txtProof.Name = "txtProof";
-            this.txtProof.Size = new System.Drawing.Size(228, 25);
-            this.txtProof.TabIndex = 13;
-            // 
             // picClaimProof
             // 
             this.picClaimProof.BackColor = System.Drawing.Color.WhiteSmoke;
@@ -335,6 +312,33 @@
             this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox3.TabIndex = 30;
             this.pictureBox3.TabStop = false;
+            // 
+            // txtProof
+            // 
+            this.txtProof.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtProof.Location = new System.Drawing.Point(357, 179);
+            this.txtProof.Name = "txtProof";
+            this.txtProof.PlaceholderText = "";
+            this.txtProof.Size = new System.Drawing.Size(228, 25);
+            this.txtProof.TabIndex = 13;
+            // 
+            // txtClaimnant
+            // 
+            this.txtClaimnant.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtClaimnant.Location = new System.Drawing.Point(357, 136);
+            this.txtClaimnant.Name = "txtClaimnant";
+            this.txtClaimnant.PlaceholderText = "";
+            this.txtClaimnant.Size = new System.Drawing.Size(228, 25);
+            this.txtClaimnant.TabIndex = 12;
+            // 
+            // txtItem
+            // 
+            this.txtItem.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtItem.Location = new System.Drawing.Point(357, 94);
+            this.txtItem.Name = "txtItem";
+            this.txtItem.PlaceholderText = "";
+            this.txtItem.Size = new System.Drawing.Size(228, 25);
+            this.txtItem.TabIndex = 11;
             // 
             // Verification
             // 
@@ -372,10 +376,10 @@
         private System.Windows.Forms.Button button13;
         private System.Windows.Forms.Button button14;
         private System.Windows.Forms.Button button15;
-        private System.Windows.Forms.TextBox txtItem;
-        private System.Windows.Forms.TextBox txtClaimnant;
+        private LostandFoundProject.PlaceHolderText txtItem;
+        private LostandFoundProject.PlaceHolderText txtClaimnant;
         private System.Windows.Forms.Panel pnlClaims;
-        private System.Windows.Forms.TextBox txtProof;
+        private LostandFoundProject.PlaceHolderText txtProof;
         private System.Windows.Forms.DataGridView dtgClaims;
         private System.Windows.Forms.DataGridViewTextBoxColumn ClaimId;
         private System.Windows.Forms.DataGridViewTextBoxColumn Item;

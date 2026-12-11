@@ -1,14 +1,15 @@
-﻿using System;
+﻿using LostandFoundProject.ADMIN_DASHBOARD;
+using Microsoft.Data.SqlClient;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Microsoft.Data.SqlClient;
-using System.IO;
 
 namespace LostandFoundProject
 {
@@ -208,6 +209,28 @@ namespace LostandFoundProject
         private void btnReject_Click(object sender, EventArgs e)
         {
             LoadClaims("Rejected");
+        }
+
+        private void button15_Click(object sender, EventArgs e)
+        {
+            if (dtgClaims.CurrentRow == null)
+            {
+                MessageBox.Show("Please select a claim from the table first.", "No Claim Selected", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            string selectedClaimCode = dtgClaims.CurrentRow.Cells[0].Value?.ToString();
+
+            // Replace 'RequestMoreInfo' with the exact class name of your Request More Info UserControl
+            RequestInfocs infoPage = new RequestInfocs(selectedClaimCode);
+            infoPage.Dock = DockStyle.Fill;
+
+            Control parentPanel = this.Parent;
+            if (parentPanel != null)
+            {
+                parentPanel.Controls.Clear();
+                parentPanel.Controls.Add(infoPage);
+            }
         }
     }
 }

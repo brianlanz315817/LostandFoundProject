@@ -17,6 +17,9 @@ namespace LostandFoundProject.USER_DASHBOARD
         public SubmitClaimView()
         {
             InitializeComponent();
+            txtFullName.Text = UserSession.FullName ?? "";
+            txtEmail.Text = UserSession.Email ?? "";
+            txtContactNumber.Text = UserSession.ContactNumber ?? "";
         }
         public void LoadItemDetails(string itemCode, string itemName, string category, string location, DateTime dateFound, string description, string photoPath)
         {
@@ -47,6 +50,9 @@ namespace LostandFoundProject.USER_DASHBOARD
                 if (ofd.ShowDialog() == DialogResult.OK)
                 {
                     proofPhotoPath = ofd.FileName;
+
+                    picProof.BackgroundImage = Image.FromFile(proofPhotoPath);
+                    picProof.BackgroundImageLayout = ImageLayout.Zoom;
                 }
             }
         }
@@ -68,15 +74,16 @@ namespace LostandFoundProject.USER_DASHBOARD
             {
                 using (SqlConnection conn = new SqlConnection(connString))
                 {
-                    string query = @"INSERT INTO Claims (ItemCode, ItemName, ClaimantName, EmailAddress, ContactNumber, ProofPhotoPath, Status)
-                             VALUES (@ItemCode, @ItemName, @ClaimantName, @EmailAddress, @ContactNumber, @ProofPhotoPath, 'Pending')";
+                    string query = @"INSERT INTO Claims (ItemCode, ItemName, LocationFound, ClaimantName, EmailAddress, ContactNumber, ProofPhotoPath, Status, DateSubmitted)
+                             VALUES (@ItemCode, @ItemName, @LocationFound, @ClaimantName, @EmailAddress, @ContactNumber, @ProofPhotoPath, 'Pending', GETDATE())";
 
                     using (SqlCommand cmd = new SqlCommand(query, conn))
                     {
                         cmd.Parameters.AddWithValue("@ItemCode", txtItemID.Text.Trim());
                         cmd.Parameters.AddWithValue("@ItemName", txtItemName.Text.Trim());
+                        cmd.Parameters.AddWithValue("@LocationFound", txtLocation.Text.Trim());
                         cmd.Parameters.AddWithValue("@ClaimantName", txtFullName.Text.Trim());
-                        cmd.Parameters.AddWithValue("@EmailAddress", txtEmail.Text.Trim());
+                        cmd.Parameters.AddWithValue("@EmailAddress", !string.IsNullOrEmpty(UserSession.Email) ? UserSession.Email : txtEmail.Text.Trim());
                         cmd.Parameters.AddWithValue("@ContactNumber", txtContactNumber.Text.Trim());
                         cmd.Parameters.AddWithValue("@ProofPhotoPath", string.IsNullOrEmpty(proofPhotoPath) ? (object)DBNull.Value : proofPhotoPath);
 
@@ -85,7 +92,7 @@ namespace LostandFoundProject.USER_DASHBOARD
                     }
                 }
 
-                // Return to the User Dashboard
+                // Return to the User Dashboard so LoadMyClaims() refreshes automatically
                 if (this.FindForm() is User_dashboard parentDashboard)
                 {
                     parentDashboard.LoadPage(new mainUserDashboard());
@@ -97,6 +104,10 @@ namespace LostandFoundProject.USER_DASHBOARD
             }
         }
 
-        
+        private void btnClearForm_Click(object sender, EventArgs e)
+        {
+            picProof.BackgroundImage = null;
+            proofPhotoPath = string.Empty;
+        }
     }
 }

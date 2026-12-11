@@ -23,9 +23,10 @@ namespace LostandFoundProject
             string fullName = txtFullName.Text.Trim();
             string email = txtEmail.Text.Trim();
             string password = txtPassword.Text;
+            string contactNumber = txtContactNumber.Text;
             string confirmPassword = txtConfirmPassword.Text;
 
-            if (string.IsNullOrEmpty(fullName) || string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
+            if (string.IsNullOrEmpty(fullName) || string.IsNullOrEmpty(email) || string.IsNullOrEmpty(contactNumber) || string.IsNullOrEmpty(password))
             {
                 MessageBox.Show("Please fill in all fields.", "Missing Info", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -42,12 +43,14 @@ namespace LostandFoundProject
                 using (SqlConnection conn = new SqlConnection(connString))
                 {
                     conn.Open();
-                    string query = "INSERT INTO Users (FullName, Email, Password, Role) VALUES (@FullName, @Email, @Password, 'User')";
+                    string query = @"INSERT INTO Users (FullName, Email, ContactNumber, Password, Role) 
+                 VALUES (@FullName, @Email, @ContactNumber, @Password, 'User')";
 
                     using (SqlCommand cmd = new SqlCommand(query, conn))
                     {
                         cmd.Parameters.AddWithValue("@FullName", fullName);
                         cmd.Parameters.AddWithValue("@Email", email);
+                        cmd.Parameters.AddWithValue("@ContactNumber", txtContactNumber.Text.Trim());
                         cmd.Parameters.AddWithValue("@Password", password);
                         cmd.ExecuteNonQuery();
                     }
@@ -67,6 +70,22 @@ namespace LostandFoundProject
             catch (Exception ex)
             {
                 MessageBox.Show("Database error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            if (this.FindForm() is Login parentLoginForm)
+            {
+                parentLoginForm.LoadPage(new loginMain());
+            }
+        }
+
+        private void txtContactNumber_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && e.KeyChar != '+')
+            {
+                e.Handled = true;
             }
         }
     }

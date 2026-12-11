@@ -28,8 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panel3 = new System.Windows.Forms.Panel();
             this.dtgLostItem = new System.Windows.Forms.DataGridView();
             this.colID = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -39,16 +39,17 @@
             this.ColStat = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.label9 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.cmbLocation = new System.Windows.Forms.ComboBox();
             this.cmbCategory = new System.Windows.Forms.ComboBox();
             this.btnClear = new System.Windows.Forms.Button();
             this.btnRegisterItem = new System.Windows.Forms.Button();
             this.pnlUpload = new System.Windows.Forms.Panel();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
+            this.picIcon = new System.Windows.Forms.PictureBox();
             this.label10 = new System.Windows.Forms.Label();
             this.picUploadbox = new System.Windows.Forms.PictureBox();
             this.dtpDate = new System.Windows.Forms.DateTimePicker();
-            this.txtDescript = new System.Windows.Forms.TextBox();
-            this.txtItem = new System.Windows.Forms.TextBox();
+            this.txtDescript = new LostandFoundProject.PlaceHolderText();
+            this.txtItem = new LostandFoundProject.PlaceHolderText();
             this.label8 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
@@ -58,12 +59,11 @@
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
-            this.cmbLocation = new System.Windows.Forms.ComboBox();
             this.panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgLostItem)).BeginInit();
             this.panel1.SuspendLayout();
             this.pnlUpload.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picIcon)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picUploadbox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             this.SuspendLayout();
@@ -85,14 +85,14 @@
             this.dtgLostItem.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dtgLostItem.BackgroundColor = System.Drawing.Color.White;
             this.dtgLostItem.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtgLostItem.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtgLostItem.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dtgLostItem.ColumnHeadersHeight = 38;
             this.dtgLostItem.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colID,
@@ -100,14 +100,14 @@
             this.colDate,
             this.colLoc,
             this.ColStat});
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dtgLostItem.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtgLostItem.DefaultCellStyle = dataGridViewCellStyle2;
             this.dtgLostItem.EnableHeadersVisualStyles = false;
             this.dtgLostItem.Location = new System.Drawing.Point(19, 71);
             this.dtgLostItem.Name = "dtgLostItem";
@@ -186,11 +186,22 @@
             this.panel1.Size = new System.Drawing.Size(433, 588);
             this.panel1.TabIndex = 31;
             // 
+            // cmbLocation
+            // 
+            this.cmbLocation.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbLocation.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmbLocation.ForeColor = System.Drawing.Color.Black;
+            this.cmbLocation.FormattingEnabled = true;
+            this.cmbLocation.Location = new System.Drawing.Point(151, 284);
+            this.cmbLocation.Name = "cmbLocation";
+            this.cmbLocation.Size = new System.Drawing.Size(246, 25);
+            this.cmbLocation.TabIndex = 18;
+            // 
             // cmbCategory
             // 
             this.cmbCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbCategory.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cmbCategory.ForeColor = System.Drawing.Color.Gray;
+            this.cmbCategory.ForeColor = System.Drawing.Color.Black;
             this.cmbCategory.FormattingEnabled = true;
             this.cmbCategory.Location = new System.Drawing.Point(151, 93);
             this.cmbCategory.Name = "cmbCategory";
@@ -229,7 +240,7 @@
             // 
             this.pnlUpload.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
             this.pnlUpload.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pnlUpload.Controls.Add(this.pictureBox2);
+            this.pnlUpload.Controls.Add(this.picIcon);
             this.pnlUpload.Controls.Add(this.label10);
             this.pnlUpload.Controls.Add(this.picUploadbox);
             this.pnlUpload.Location = new System.Drawing.Point(151, 384);
@@ -237,15 +248,15 @@
             this.pnlUpload.Size = new System.Drawing.Size(249, 113);
             this.pnlUpload.TabIndex = 14;
             // 
-            // pictureBox2
+            // picIcon
             // 
-            this.pictureBox2.Image = global::LostandFoundProject.Properties.Resources.upload;
-            this.pictureBox2.Location = new System.Drawing.Point(71, 16);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(100, 50);
-            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox2.TabIndex = 7;
-            this.pictureBox2.TabStop = false;
+            this.picIcon.Image = global::LostandFoundProject.Properties.Resources.upload;
+            this.picIcon.Location = new System.Drawing.Point(71, 16);
+            this.picIcon.Name = "picIcon";
+            this.picIcon.Size = new System.Drawing.Size(100, 50);
+            this.picIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picIcon.TabIndex = 7;
+            this.picIcon.TabStop = false;
             // 
             // label10
             // 
@@ -281,23 +292,23 @@
             // txtDescript
             // 
             this.txtDescript.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtDescript.ForeColor = System.Drawing.Color.Gray;
+            this.txtDescript.ForeColor = System.Drawing.Color.Black;
             this.txtDescript.Location = new System.Drawing.Point(151, 150);
             this.txtDescript.Multiline = true;
             this.txtDescript.Name = "txtDescript";
+            this.txtDescript.PlaceholderText = "Provide detailed description";
             this.txtDescript.Size = new System.Drawing.Size(246, 112);
             this.txtDescript.TabIndex = 11;
-            this.txtDescript.Text = "Provide detailed description";
             // 
             // txtItem
             // 
             this.txtItem.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtItem.ForeColor = System.Drawing.Color.DimGray;
+            this.txtItem.ForeColor = System.Drawing.Color.Black;
             this.txtItem.Location = new System.Drawing.Point(153, 56);
             this.txtItem.Name = "txtItem";
+            this.txtItem.PlaceholderText = "Enter Item";
             this.txtItem.Size = new System.Drawing.Size(247, 25);
             this.txtItem.TabIndex = 9;
-            this.txtItem.Text = "Enter item";
             // 
             // label8
             // 
@@ -394,17 +405,6 @@
             this.pictureBox3.TabIndex = 33;
             this.pictureBox3.TabStop = false;
             // 
-            // cmbLocation
-            // 
-            this.cmbLocation.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbLocation.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cmbLocation.ForeColor = System.Drawing.Color.Gray;
-            this.cmbLocation.FormattingEnabled = true;
-            this.cmbLocation.Location = new System.Drawing.Point(151, 284);
-            this.cmbLocation.Name = "cmbLocation";
-            this.cmbLocation.Size = new System.Drawing.Size(246, 25);
-            this.cmbLocation.TabIndex = 18;
-            // 
             // LostItems
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -423,7 +423,7 @@
             this.panel1.PerformLayout();
             this.pnlUpload.ResumeLayout(false);
             this.pnlUpload.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picIcon)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picUploadbox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             this.ResumeLayout(false);
@@ -446,12 +446,12 @@
         private System.Windows.Forms.Button btnClear;
         private System.Windows.Forms.Button btnRegisterItem;
         private System.Windows.Forms.Panel pnlUpload;
-        private System.Windows.Forms.PictureBox pictureBox2;
+        private System.Windows.Forms.PictureBox picIcon;
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.PictureBox picUploadbox;
         private System.Windows.Forms.DateTimePicker dtpDate;
-        private System.Windows.Forms.TextBox txtDescript;
-        private System.Windows.Forms.TextBox txtItem;
+        private LostandFoundProject.PlaceHolderText txtDescript;
+        private LostandFoundProject.PlaceHolderText txtItem;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label label6;

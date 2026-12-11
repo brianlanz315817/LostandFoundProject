@@ -38,15 +38,15 @@
             this.label3 = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.txtLocation = new LostandFoundProject.PlaceHolderText();
             this.pictureBox7 = new System.Windows.Forms.PictureBox();
             this.pictureBox6 = new System.Windows.Forms.PictureBox();
-            this.txtDescription = new System.Windows.Forms.TextBox();
+            this.txtDescription = new LostandFoundProject.PlaceHolderText();
             this.label11 = new System.Windows.Forms.Label();
-            this.txtDate = new System.Windows.Forms.TextBox();
-            this.txtLocation = new System.Windows.Forms.TextBox();
-            this.txtCategory = new System.Windows.Forms.TextBox();
-            this.txtItemName = new System.Windows.Forms.TextBox();
-            this.txtItemID = new System.Windows.Forms.TextBox();
+            this.txtDate = new LostandFoundProject.PlaceHolderText();
+            this.txtCategory = new LostandFoundProject.PlaceHolderText();
+            this.txtItemName = new LostandFoundProject.PlaceHolderText();
+            this.txtItemID = new LostandFoundProject.PlaceHolderText();
             this.label10 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
@@ -189,12 +189,12 @@
             // 
             this.panel2.BackColor = System.Drawing.Color.White;
             this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel2.Controls.Add(this.txtLocation);
             this.panel2.Controls.Add(this.pictureBox7);
             this.panel2.Controls.Add(this.pictureBox6);
             this.panel2.Controls.Add(this.txtDescription);
             this.panel2.Controls.Add(this.label11);
             this.panel2.Controls.Add(this.txtDate);
-            this.panel2.Controls.Add(this.txtLocation);
             this.panel2.Controls.Add(this.txtCategory);
             this.panel2.Controls.Add(this.txtItemName);
             this.panel2.Controls.Add(this.txtItemID);
@@ -210,6 +210,15 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(529, 442);
             this.panel2.TabIndex = 41;
+            // 
+            // txtLocation
+            // 
+            this.txtLocation.Location = new System.Drawing.Point(330, 169);
+            this.txtLocation.Name = "txtLocation";
+            this.txtLocation.PlaceholderText = "";
+            this.txtLocation.ReadOnly = true;
+            this.txtLocation.Size = new System.Drawing.Size(175, 20);
+            this.txtLocation.TabIndex = 49;
             // 
             // pictureBox7
             // 
@@ -238,6 +247,7 @@
             this.txtDescription.Location = new System.Drawing.Point(25, 288);
             this.txtDescription.Multiline = true;
             this.txtDescription.Name = "txtDescription";
+            this.txtDescription.PlaceholderText = "";
             this.txtDescription.ReadOnly = true;
             this.txtDescription.Size = new System.Drawing.Size(480, 133);
             this.txtDescription.TabIndex = 42;
@@ -258,22 +268,16 @@
             // 
             this.txtDate.Location = new System.Drawing.Point(330, 205);
             this.txtDate.Name = "txtDate";
+            this.txtDate.PlaceholderText = "";
             this.txtDate.ReadOnly = true;
             this.txtDate.Size = new System.Drawing.Size(175, 20);
             this.txtDate.TabIndex = 50;
-            // 
-            // txtLocation
-            // 
-            this.txtLocation.Location = new System.Drawing.Point(330, 169);
-            this.txtLocation.Name = "txtLocation";
-            this.txtLocation.ReadOnly = true;
-            this.txtLocation.Size = new System.Drawing.Size(175, 20);
-            this.txtLocation.TabIndex = 49;
             // 
             // txtCategory
             // 
             this.txtCategory.Location = new System.Drawing.Point(330, 133);
             this.txtCategory.Name = "txtCategory";
+            this.txtCategory.PlaceholderText = "";
             this.txtCategory.ReadOnly = true;
             this.txtCategory.Size = new System.Drawing.Size(175, 20);
             this.txtCategory.TabIndex = 48;
@@ -282,6 +286,7 @@
             // 
             this.txtItemName.Location = new System.Drawing.Point(330, 97);
             this.txtItemName.Name = "txtItemName";
+            this.txtItemName.PlaceholderText = "";
             this.txtItemName.ReadOnly = true;
             this.txtItemName.Size = new System.Drawing.Size(175, 20);
             this.txtItemName.TabIndex = 47;
@@ -290,6 +295,7 @@
             // 
             this.txtItemID.Location = new System.Drawing.Point(330, 61);
             this.txtItemID.Name = "txtItemID";
+            this.txtItemID.PlaceholderText = "";
             this.txtItemID.ReadOnly = true;
             this.txtItemID.Size = new System.Drawing.Size(175, 20);
             this.txtItemID.TabIndex = 46;
@@ -527,6 +533,7 @@
             this.btnClearForm.TabIndex = 44;
             this.btnClearForm.Text = "Clear Form";
             this.btnClearForm.UseVisualStyleBackColor = false;
+            this.btnClearForm.Click += new System.EventHandler(this.btnClearForm_Click);
             // 
             // SubmitClaimView
             // 
@@ -579,17 +586,17 @@
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label lbl;
-        private System.Windows.Forms.TextBox txtCategory;
-        private System.Windows.Forms.TextBox txtItemName;
-        private System.Windows.Forms.TextBox txtItemID;
+        private LostandFoundProject.PlaceHolderText txtCategory;
+        private LostandFoundProject.PlaceHolderText txtItemName;
+        private LostandFoundProject.PlaceHolderText txtItemID;
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.TextBox txtDescription;
+        private LostandFoundProject.PlaceHolderText txtDescription;
         private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.TextBox txtDate;
-        private System.Windows.Forms.TextBox txtLocation;
+        private LostandFoundProject.PlaceHolderText txtDate;
+        private LostandFoundProject.PlaceHolderText txtLocation;
         private System.Windows.Forms.PictureBox pictureBox7;
         private System.Windows.Forms.PictureBox pictureBox6;
         private System.Windows.Forms.Panel panel3;

@@ -31,21 +31,26 @@
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.txtFullName = new System.Windows.Forms.TextBox();
             this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.panel3 = new System.Windows.Forms.Panel();
             this.pictureBox7 = new System.Windows.Forms.PictureBox();
-            this.txtPassword = new System.Windows.Forms.TextBox();
             this.pictureBox6 = new System.Windows.Forms.PictureBox();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.txtEmail = new System.Windows.Forms.TextBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.panel4 = new System.Windows.Forms.Panel();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
-            this.txtConfirmPassword = new System.Windows.Forms.TextBox();
             this.pictureBox5 = new System.Windows.Forms.PictureBox();
             this.btnUserRegistration = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.label3 = new System.Windows.Forms.Label();
+            this.linkLabel1 = new System.Windows.Forms.LinkLabel();
+            this.panel5 = new System.Windows.Forms.Panel();
+            this.pictureBox8 = new System.Windows.Forms.PictureBox();
+            this.txtContactNumber = new LostandFoundProject.PlaceHolderText();
+            this.txtConfirmPassword = new LostandFoundProject.PlaceHolderText();
+            this.txtEmail = new LostandFoundProject.PlaceHolderText();
+            this.txtPassword = new LostandFoundProject.PlaceHolderText();
+            this.txtFullName = new LostandFoundProject.PlaceHolderText();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             this.panel3.SuspendLayout();
@@ -57,6 +62,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.panel5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).BeginInit();
             this.SuspendLayout();
             // 
             // label1
@@ -77,9 +84,9 @@
             this.label2.ForeColor = System.Drawing.Color.DimGray;
             this.label2.Location = new System.Drawing.Point(208, 241);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(192, 17);
+            this.label2.Size = new System.Drawing.Size(214, 17);
             this.label2.TabIndex = 2;
-            this.label2.Text = "Join the Lost & Found community";
+            this.label2.Text = "Join the Lost and Found community";
             // 
             // panel2
             // 
@@ -92,16 +99,6 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(475, 42);
             this.panel2.TabIndex = 9;
-            // 
-            // txtFullName
-            // 
-            this.txtFullName.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtFullName.ForeColor = System.Drawing.Color.Gray;
-            this.txtFullName.Location = new System.Drawing.Point(42, 7);
-            this.txtFullName.Name = "txtFullName";
-            this.txtFullName.Size = new System.Drawing.Size(420, 27);
-            this.txtFullName.TabIndex = 10;
-            this.txtFullName.Text = "Full Name";
             // 
             // pictureBox4
             // 
@@ -121,7 +118,7 @@
             this.panel3.Controls.Add(this.pictureBox7);
             this.panel3.Controls.Add(this.txtPassword);
             this.panel3.Controls.Add(this.pictureBox6);
-            this.panel3.Location = new System.Drawing.Point(76, 386);
+            this.panel3.Location = new System.Drawing.Point(76, 433);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(475, 42);
             this.panel3.TabIndex = 12;
@@ -136,16 +133,6 @@
             this.pictureBox7.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox7.TabIndex = 11;
             this.pictureBox7.TabStop = false;
-            // 
-            // txtPassword
-            // 
-            this.txtPassword.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPassword.ForeColor = System.Drawing.Color.Gray;
-            this.txtPassword.Location = new System.Drawing.Point(42, 7);
-            this.txtPassword.Name = "txtPassword";
-            this.txtPassword.Size = new System.Drawing.Size(420, 27);
-            this.txtPassword.TabIndex = 10;
-            this.txtPassword.UseSystemPasswordChar = true;
             // 
             // pictureBox6
             // 
@@ -165,20 +152,10 @@
             this.panel1.Controls.Add(this.txtEmail);
             this.panel1.Controls.Add(this.pictureBox2);
             this.panel1.ForeColor = System.Drawing.Color.Gray;
-            this.panel1.Location = new System.Drawing.Point(76, 330);
+            this.panel1.Location = new System.Drawing.Point(76, 327);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(475, 42);
             this.panel1.TabIndex = 11;
-            // 
-            // txtEmail
-            // 
-            this.txtEmail.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtEmail.ForeColor = System.Drawing.Color.Gray;
-            this.txtEmail.Location = new System.Drawing.Point(42, 7);
-            this.txtEmail.Name = "txtEmail";
-            this.txtEmail.Size = new System.Drawing.Size(420, 27);
-            this.txtEmail.TabIndex = 10;
-            this.txtEmail.Text = "Email Address";
             // 
             // pictureBox2
             // 
@@ -198,7 +175,7 @@
             this.panel4.Controls.Add(this.pictureBox3);
             this.panel4.Controls.Add(this.txtConfirmPassword);
             this.panel4.Controls.Add(this.pictureBox5);
-            this.panel4.Location = new System.Drawing.Point(76, 442);
+            this.panel4.Location = new System.Drawing.Point(76, 486);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(475, 42);
             this.panel4.TabIndex = 13;
@@ -213,16 +190,6 @@
             this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox3.TabIndex = 11;
             this.pictureBox3.TabStop = false;
-            // 
-            // txtConfirmPassword
-            // 
-            this.txtConfirmPassword.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtConfirmPassword.ForeColor = System.Drawing.Color.Gray;
-            this.txtConfirmPassword.Location = new System.Drawing.Point(42, 7);
-            this.txtConfirmPassword.Name = "txtConfirmPassword";
-            this.txtConfirmPassword.Size = new System.Drawing.Size(420, 27);
-            this.txtConfirmPassword.TabIndex = 10;
-            this.txtConfirmPassword.UseSystemPasswordChar = true;
             // 
             // pictureBox5
             // 
@@ -243,7 +210,7 @@
             this.btnUserRegistration.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnUserRegistration.ForeColor = System.Drawing.Color.White;
             this.btnUserRegistration.Image = global::LostandFoundProject.Properties.Resources.add_contact;
-            this.btnUserRegistration.Location = new System.Drawing.Point(76, 510);
+            this.btnUserRegistration.Location = new System.Drawing.Point(76, 539);
             this.btnUserRegistration.Name = "btnUserRegistration";
             this.btnUserRegistration.Padding = new System.Windows.Forms.Padding(115, 0, 0, 0);
             this.btnUserRegistration.Size = new System.Drawing.Size(475, 45);
@@ -264,10 +231,111 @@
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
             // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(216, 595);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(145, 15);
+            this.label3.TabIndex = 16;
+            this.label3.Text = "Already have an account? ";
+            // 
+            // linkLabel1
+            // 
+            this.linkLabel1.AutoSize = true;
+            this.linkLabel1.LinkColor = System.Drawing.Color.Black;
+            this.linkLabel1.Location = new System.Drawing.Point(355, 597);
+            this.linkLabel1.Name = "linkLabel1";
+            this.linkLabel1.Size = new System.Drawing.Size(40, 13);
+            this.linkLabel1.TabIndex = 17;
+            this.linkLabel1.TabStop = true;
+            this.linkLabel1.Text = "Sign In";
+            this.linkLabel1.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabel1_LinkClicked);
+            // 
+            // panel5
+            // 
+            this.panel5.BackColor = System.Drawing.Color.White;
+            this.panel5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel5.Controls.Add(this.txtContactNumber);
+            this.panel5.Controls.Add(this.pictureBox8);
+            this.panel5.ForeColor = System.Drawing.Color.Gray;
+            this.panel5.Location = new System.Drawing.Point(76, 380);
+            this.panel5.Name = "panel5";
+            this.panel5.Size = new System.Drawing.Size(475, 42);
+            this.panel5.TabIndex = 12;
+            // 
+            // pictureBox8
+            // 
+            this.pictureBox8.BackColor = System.Drawing.Color.Transparent;
+            this.pictureBox8.Image = global::LostandFoundProject.Properties.Resources.user__2_;
+            this.pictureBox8.Location = new System.Drawing.Point(11, 8);
+            this.pictureBox8.Name = "pictureBox8";
+            this.pictureBox8.Size = new System.Drawing.Size(25, 25);
+            this.pictureBox8.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox8.TabIndex = 9;
+            this.pictureBox8.TabStop = false;
+            // 
+            // txtContactNumber
+            // 
+            this.txtContactNumber.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtContactNumber.ForeColor = System.Drawing.Color.Gray;
+            this.txtContactNumber.Location = new System.Drawing.Point(42, 7);
+            this.txtContactNumber.Name = "txtContactNumber";
+            this.txtContactNumber.PlaceholderText = "Contact number";
+            this.txtContactNumber.Size = new System.Drawing.Size(420, 27);
+            this.txtContactNumber.TabIndex = 10;
+            this.txtContactNumber.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtContactNumber_KeyPress);
+            // 
+            // txtConfirmPassword
+            // 
+            this.txtConfirmPassword.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtConfirmPassword.ForeColor = System.Drawing.Color.Gray;
+            this.txtConfirmPassword.Location = new System.Drawing.Point(42, 7);
+            this.txtConfirmPassword.Name = "txtConfirmPassword";
+            this.txtConfirmPassword.PlaceholderText = "Confirm password";
+            this.txtConfirmPassword.Size = new System.Drawing.Size(420, 27);
+            this.txtConfirmPassword.TabIndex = 10;
+            this.txtConfirmPassword.UseSystemPasswordChar = true;
+            // 
+            // txtEmail
+            // 
+            this.txtEmail.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtEmail.ForeColor = System.Drawing.Color.Gray;
+            this.txtEmail.Location = new System.Drawing.Point(42, 7);
+            this.txtEmail.Name = "txtEmail";
+            this.txtEmail.PlaceholderText = "Email address";
+            this.txtEmail.Size = new System.Drawing.Size(420, 27);
+            this.txtEmail.TabIndex = 10;
+            // 
+            // txtPassword
+            // 
+            this.txtPassword.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtPassword.ForeColor = System.Drawing.Color.Gray;
+            this.txtPassword.Location = new System.Drawing.Point(42, 7);
+            this.txtPassword.Name = "txtPassword";
+            this.txtPassword.PlaceholderText = "New password";
+            this.txtPassword.Size = new System.Drawing.Size(420, 27);
+            this.txtPassword.TabIndex = 10;
+            this.txtPassword.UseSystemPasswordChar = true;
+            // 
+            // txtFullName
+            // 
+            this.txtFullName.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtFullName.ForeColor = System.Drawing.Color.Gray;
+            this.txtFullName.Location = new System.Drawing.Point(42, 7);
+            this.txtFullName.Name = "txtFullName";
+            this.txtFullName.PlaceholderText = "Full name";
+            this.txtFullName.Size = new System.Drawing.Size(420, 27);
+            this.txtFullName.TabIndex = 10;
+            // 
             // UserRegistration
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.panel5);
+            this.Controls.Add(this.linkLabel1);
+            this.Controls.Add(this.label3);
             this.Controls.Add(this.btnUserRegistration);
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.panel1);
@@ -293,6 +361,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.panel5.ResumeLayout(false);
+            this.panel5.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -304,19 +375,24 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.TextBox txtFullName;
+        private LostandFoundProject.PlaceHolderText txtFullName;
         private System.Windows.Forms.PictureBox pictureBox4;
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.PictureBox pictureBox7;
-        private System.Windows.Forms.TextBox txtPassword;
+        private LostandFoundProject.PlaceHolderText txtPassword;
         private System.Windows.Forms.PictureBox pictureBox6;
         private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.TextBox txtEmail;
+        private LostandFoundProject.PlaceHolderText txtEmail;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.PictureBox pictureBox3;
-        private System.Windows.Forms.TextBox txtConfirmPassword;
+        private LostandFoundProject.PlaceHolderText txtConfirmPassword;
         private System.Windows.Forms.PictureBox pictureBox5;
         private System.Windows.Forms.Button btnUserRegistration;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.LinkLabel linkLabel1;
+        private System.Windows.Forms.Panel panel5;
+        private PlaceHolderText txtContactNumber;
+        private System.Windows.Forms.PictureBox pictureBox8;
     }
 }

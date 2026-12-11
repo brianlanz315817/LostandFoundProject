@@ -108,6 +108,7 @@
             this.Controls.Add(this.pictureBox2);
             this.Name = "logout2";
             this.Size = new System.Drawing.Size(1280, 760);
+   
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.ResumeLayout(false);
 

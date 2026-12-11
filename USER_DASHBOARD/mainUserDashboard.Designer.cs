@@ -32,16 +32,14 @@
             this.pnlPostedItems = new System.Windows.Forms.Panel();
             this.flpPostedItems = new System.Windows.Forms.FlowLayoutPanel();
             this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.txtSearch = new System.Windows.Forms.TextBox();
+            this.txtSearch = new LostandFoundProject.PlaceHolderText();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.pnlMyClaims = new System.Windows.Forms.Panel();
+            this.flpMyClaims = new System.Windows.Forms.FlowLayoutPanel();
             this.button1 = new System.Windows.Forms.Button();
             this.label8 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.linkLabel1 = new System.Windows.Forms.LinkLabel();
+            this.llblView = new System.Windows.Forms.LinkLabel();
             this.label4 = new System.Windows.Forms.Label();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.pnlPostedItems.SuspendLayout();
@@ -96,9 +94,9 @@
             this.txtSearch.ForeColor = System.Drawing.Color.Gray;
             this.txtSearch.Location = new System.Drawing.Point(354, 18);
             this.txtSearch.Name = "txtSearch";
+            this.txtSearch.PlaceholderText = "Search items";
             this.txtSearch.Size = new System.Drawing.Size(120, 20);
             this.txtSearch.TabIndex = 2;
-            this.txtSearch.Text = "Search items";
             // 
             // label3
             // 
@@ -126,12 +124,10 @@
             // 
             this.pnlMyClaims.BackColor = System.Drawing.Color.White;
             this.pnlMyClaims.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlMyClaims.Controls.Add(this.flpMyClaims);
             this.pnlMyClaims.Controls.Add(this.button1);
             this.pnlMyClaims.Controls.Add(this.label8);
-            this.pnlMyClaims.Controls.Add(this.label7);
-            this.pnlMyClaims.Controls.Add(this.label6);
-            this.pnlMyClaims.Controls.Add(this.label5);
-            this.pnlMyClaims.Controls.Add(this.linkLabel1);
+            this.pnlMyClaims.Controls.Add(this.llblView);
             this.pnlMyClaims.Controls.Add(this.label4);
             this.pnlMyClaims.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.pnlMyClaims.ForeColor = System.Drawing.Color.Black;
@@ -139,6 +135,16 @@
             this.pnlMyClaims.Name = "pnlMyClaims";
             this.pnlMyClaims.Size = new System.Drawing.Size(300, 364);
             this.pnlMyClaims.TabIndex = 36;
+            // 
+            // flpMyClaims
+            // 
+            this.flpMyClaims.AutoScroll = true;
+            this.flpMyClaims.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.flpMyClaims.Location = new System.Drawing.Point(19, 64);
+            this.flpMyClaims.Name = "flpMyClaims";
+            this.flpMyClaims.Size = new System.Drawing.Size(267, 180);
+            this.flpMyClaims.TabIndex = 7;
+            this.flpMyClaims.WrapContents = false;
             // 
             // button1
             // 
@@ -163,49 +169,18 @@
             this.label8.TabIndex = 5;
             this.label8.Text = "Quick Actions";
             // 
-            // label7
+            // llblView
             // 
-            this.label7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(247)))), ((int)(((byte)(235)))));
-            this.label7.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(118)))), ((int)(((byte)(78)))));
-            this.label7.Location = new System.Drawing.Point(211, 77);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(75, 22);
-            this.label7.TabIndex = 4;
-            this.label7.Text = "Approved";
-            this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.ForeColor = System.Drawing.Color.Gray;
-            this.label6.Location = new System.Drawing.Point(16, 103);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(165, 17);
-            this.label6.TabIndex = 3;
-            this.label6.Text = "Sent Nov 28, 2026 · Tanza";
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(15, 76);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(102, 21);
-            this.label5.TabIndex = 2;
-            this.label5.Text = "Black wallet";
-            // 
-            // linkLabel1
-            // 
-            this.linkLabel1.AutoSize = true;
-            this.linkLabel1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.linkLabel1.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(118)))), ((int)(((byte)(78)))));
-            this.linkLabel1.Location = new System.Drawing.Point(200, 20);
-            this.linkLabel1.Name = "linkLabel1";
-            this.linkLabel1.Size = new System.Drawing.Size(95, 17);
-            this.linkLabel1.TabIndex = 1;
-            this.linkLabel1.TabStop = true;
-            this.linkLabel1.Text = "View All Claims";
+            this.llblView.AutoSize = true;
+            this.llblView.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.llblView.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(118)))), ((int)(((byte)(78)))));
+            this.llblView.Location = new System.Drawing.Point(200, 20);
+            this.llblView.Name = "llblView";
+            this.llblView.Size = new System.Drawing.Size(95, 17);
+            this.llblView.TabIndex = 1;
+            this.llblView.TabStop = true;
+            this.llblView.Text = "View All Claims";
+            this.llblView.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabel1_LinkClicked);
             // 
             // label4
             // 
@@ -253,18 +228,16 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.PictureBox pictureBox3;
         private System.Windows.Forms.Panel pnlPostedItems;
-        private System.Windows.Forms.TextBox txtSearch;
+        private LostandFoundProject.PlaceHolderText txtSearch;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.ComboBox comboBox1;
         private System.Windows.Forms.FlowLayoutPanel flpPostedItems;
         private System.Windows.Forms.Panel pnlMyClaims;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.LinkLabel linkLabel1;
-        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.LinkLabel llblView;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.FlowLayoutPanel flpMyClaims;
     }
 }

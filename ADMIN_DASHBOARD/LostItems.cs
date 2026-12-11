@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Data.SqlClient;
 
+
 namespace LostandFoundProject
 {
     public partial class LostItems : UserControl
@@ -30,7 +31,10 @@ namespace LostandFoundProject
 
             cmbLocation.Items.AddRange(new object[]
             {
-                "Tanza", "Naic", "Kawit", "Noveleta", "Rosario"
+                "Amaya I", "Amaya II", "Amaya III", "Amaya IV", "Amaya V", "Amaya VI", "Amaya VII", "Bagtas", "Barangay I (Poblacion)", "Barangay II (Poblacion)",
+                "Barangay III (Poblacion)", "Barangay IV (Poblacion)", "Biga", "Biwas", "Bucal", "Bunga", "Calibuyo", "Capipisa", "Daang Amaya I", "Daang Amaya II",
+                "Daang Amaya III", "Halayhay", "Julugan I", "Julugan II", "Julugan III", "Julugan IV", "Julugan V", "Julugan VI", "Julugan VII", "Julugan VIII",
+                "Lambingan", "Mulawin", "Paradahan I", "Paradahan II", "Punta I", "Punta II", "Sahud Ulan", "Sanja Mayor", "Santol", "Tanauan", "Tres Cruses"
             });
             LoadLostItems();
         }
@@ -122,6 +126,10 @@ namespace LostandFoundProject
         {
             ClearForm();
             LoadLostItems();
+            picUploadbox.Image = null;
+            uploadedImagePath = string.Empty;
+            picIcon.Visible = true;
+            label10.Visible = true;
         }
         private void ClearForm()
         {
@@ -146,7 +154,13 @@ namespace LostandFoundProject
                 if (ofd.ShowDialog() == DialogResult.OK)
                 {
                     uploadedImagePath = ofd.FileName;
-                    
+
+                    picUploadbox.Image = Image.FromFile(uploadedImagePath);
+                    picUploadbox.SizeMode = PictureBoxSizeMode.Zoom;
+
+                    picIcon.Visible = false;
+                    label10.Visible = false;
+
                 }
             }
         }

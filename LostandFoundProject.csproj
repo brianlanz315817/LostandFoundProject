@@ -156,6 +156,12 @@
     <Compile Include="ADMIN_DASHBOARD\FoundItems.Designer.cs">
       <DependentUpon>FoundItems.cs</DependentUpon>
     </Compile>
+    <Compile Include="ADMIN_DASHBOARD\RequestInfocs.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ADMIN_DASHBOARD\RequestInfocs.Designer.cs">
+      <DependentUpon>RequestInfocs.cs</DependentUpon>
+    </Compile>
     <Compile Include="LOGIN\Login.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -179,6 +185,21 @@
     </Compile>
     <Compile Include="ADMIN_DASHBOARD\LostItems.Designer.cs">
       <DependentUpon>LostItems.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MyClaimItems.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="MyClaimItems.Designer.cs">
+      <DependentUpon>MyClaimItems.cs</DependentUpon>
+    </Compile>
+    <Compile Include="myClaims.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="myClaims.Designer.cs">
+      <DependentUpon>myClaims.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PlaceHolderText.cs">
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -233,6 +254,9 @@
     <EmbeddedResource Include="ADMIN_DASHBOARD\FoundItems.resx">
       <DependentUpon>FoundItems.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ADMIN_DASHBOARD\RequestInfocs.resx">
+      <DependentUpon>RequestInfocs.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="LOGIN\Login.resx">
       <DependentUpon>Login.cs</DependentUpon>
     </EmbeddedResource>
@@ -244,6 +268,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ADMIN_DASHBOARD\LostItems.resx">
       <DependentUpon>LostItems.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MyClaimItems.resx">
+      <DependentUpon>MyClaimItems.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="myClaims.resx">
+      <DependentUpon>myClaims.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -412,6 +442,15 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\paper-pin.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\left-arrow %281%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icons8-back-48.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icons8-back-48%281%29.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="packages\Microsoft.Data.SqlClient.SNI.8.0.0\build\net462\Microsoft.Data.SqlClient.SNI.targets" Condition="Exists('packages\Microsoft.Data.SqlClient.SNI.8.0.0\build\net462\Microsoft.Data.SqlClient.SNI.targets')" />
