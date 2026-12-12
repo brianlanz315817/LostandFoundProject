@@ -10,12 +10,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Runtime.InteropServices;
 
 namespace LostandFoundProject.USER_DASHBOARD
 {
     public partial class UserReportAbuse : UserControl
     {
-        private string connString = @"Data Source=DESKTOP-R6BHOJE\SQLEXPRESS;Initial Catalog=LostandFoundDB_Clone;Integrated Security=True;TrustServerCertificate=True;";
+        private string connString = @"Data Source=.\SQLEXPRESS;Initial Catalog=LostandFoundClone;Integrated Security=True;TrustServerCertificate=True;";
         private string selectedEvidencePath = string.Empty;
         public UserReportAbuse()
         {
@@ -68,21 +69,29 @@ namespace LostandFoundProject.USER_DASHBOARD
                 return;
             }
 
+            // 1. Validate that the user entered who they are reporting
+            if (string.IsNullOrWhiteSpace(txtRelatedItem.Text))
+            {
+                MessageBox.Show("Please enter the email or username of the user you are reporting.", "Missing Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             try
             {
                 using (SqlConnection conn = new SqlConnection(connString))
                 {
+                    // 2. Updated INSERT query saving into ReportedUser
                     string query = @"INSERT INTO AbuseReports 
-                                     (ReporterEmail, ReportType, Description, RelatedItemCode, EvidencePath, DateSubmitted, Status) 
-                                     VALUES 
-                                     (@Email, @Type, @Desc, @ItemCode, @Evidence, GETDATE(), 'Pending')";
+                             (ReporterEmail, ReportedUser, ReportType, Description, EvidencePath, DateSubmitted, Status) 
+                             VALUES
+                             (@Email, @ReportedUser, @Type, @Desc, @Evidence, GETDATE(), 'Rejected')";
 
                     using (SqlCommand cmd = new SqlCommand(query, conn))
                     {
                         cmd.Parameters.AddWithValue("@Email", UserSession.Email ?? "unknown@user.com");
+                        cmd.Parameters.AddWithValue("@ReportedUser", txtRelatedItem.Text.Trim());
                         cmd.Parameters.AddWithValue("@Type", cmbType.Text.Trim());
                         cmd.Parameters.AddWithValue("@Desc", txtDescription.Text.Trim());
-                        cmd.Parameters.AddWithValue("@ItemCode", string.IsNullOrWhiteSpace(txtRelatedItem.Text) ? (object)DBNull.Value : txtRelatedItem.Text.Trim());
                         cmd.Parameters.AddWithValue("@Evidence", string.IsNullOrEmpty(selectedEvidencePath) ? (object)DBNull.Value : selectedEvidencePath);
 
                         conn.Open();
@@ -173,6 +182,7 @@ namespace LostandFoundProject.USER_DASHBOARD
                 parentPanel.Controls.Clear();
                 parentPanel.Controls.Add(submitReportPage);
             }
+        
         }
     }
     }

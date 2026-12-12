@@ -40,10 +40,12 @@
             this.label8 = new System.Windows.Forms.Label();
             this.llblView = new System.Windows.Forms.LinkLabel();
             this.label4 = new System.Windows.Forms.Label();
+            this.picBellIcon = new System.Windows.Forms.PictureBox();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.txtSearch = new LostandFoundProject.PlaceHolderText();
             this.pnlPostedItems.SuspendLayout();
             this.pnlMyClaims.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picBellIcon)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             this.SuspendLayout();
             // 
@@ -186,6 +188,18 @@
             this.label4.TabIndex = 0;
             this.label4.Text = "My Claims";
             // 
+            // picBellIcon
+            // 
+            this.picBellIcon.Image = global::LostandFoundProject.Properties.Resources.icons8_bell_50;
+            this.picBellIcon.Location = new System.Drawing.Point(951, 39);
+            this.picBellIcon.Name = "picBellIcon";
+            this.picBellIcon.Size = new System.Drawing.Size(30, 30);
+            this.picBellIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picBellIcon.TabIndex = 37;
+            this.picBellIcon.TabStop = false;
+            this.picBellIcon.Click += new System.EventHandler(this.picBellIcon_Click);
+            this.picBellIcon.Paint += new System.Windows.Forms.PaintEventHandler(this.pictureBox1_Paint);
+            // 
             // pictureBox3
             // 
             this.pictureBox3.Image = global::LostandFoundProject.Properties.Resources.graph__1_;
@@ -210,6 +224,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.picBellIcon);
             this.Controls.Add(this.pnlMyClaims);
             this.Controls.Add(this.pnlPostedItems);
             this.Controls.Add(this.pictureBox3);
@@ -221,6 +236,7 @@
             this.pnlPostedItems.PerformLayout();
             this.pnlMyClaims.ResumeLayout(false);
             this.pnlMyClaims.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picBellIcon)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -243,5 +259,6 @@
         private System.Windows.Forms.Button btnFind;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.FlowLayoutPanel flpMyClaims;
+        private System.Windows.Forms.PictureBox picBellIcon;
     }
 }

@@ -37,7 +37,7 @@ namespace LostandFoundProject
                 MessageBox.Show("Passwords do not match!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            string connString = @"Data Source=DESKTOP-R6BHOJE\SQLEXPRESS;Initial Catalog=LostandFoundDB_Clone;Integrated Security=True;";
+            string connString = @"Data Source=.\SQLEXPRESS;Initial Catalog=LostandFoundClone;Integrated Security=True;";
             try
             {
                 using (SqlConnection conn = new SqlConnection(connString))

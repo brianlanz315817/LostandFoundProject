@@ -11,10 +11,10 @@ using Microsoft.Data.SqlClient;
 
 namespace LostandFoundProject.USER_DASHBOARD
 {
-    
+
     public partial class mainUserDashboard : UserControl
     {
-        private string connString = @"Data Source=DESKTOP-R6BHOJE\SQLEXPRESS;Initial Catalog=LostandFoundDB_Clone;Integrated Security=True;TrustServerCertificate=True;";
+        private string connString = @"Data Source=.\SQLEXPRESS;Initial Catalog=LostandFoundClone;Integrated Security=True;TrustServerCertificate=True;";
         private bool isSearchPlaceholder = true;
         public mainUserDashboard()
         {
@@ -22,6 +22,7 @@ namespace LostandFoundProject.USER_DASHBOARD
             LoadPostedItems();
             LoadMyClaims();
             SetupSearchBox();
+            CheckAdminNotifications();
 
             cmbCat.Items.AddRange(new object[]
             {
@@ -55,7 +56,7 @@ namespace LostandFoundProject.USER_DASHBOARD
                 }
             };
         }
-       
+
 
 
 
@@ -79,7 +80,7 @@ namespace LostandFoundProject.USER_DASHBOARD
                         cmd.Parameters.AddWithValue("@Search", searchText.Trim());
                         cmd.Parameters.AddWithValue("@Category", categoryFilter == "All Categories" ? "" : categoryFilter);
 
-                        
+
                         conn.Open();
                         using (SqlDataReader reader = cmd.ExecuteReader())
                         {
@@ -89,7 +90,7 @@ namespace LostandFoundProject.USER_DASHBOARD
                                 card.Margin = new Padding(8); // Adds clean spacing between cards
 
                                 card.SetItemData(
-                                    reader["ItemCode"].ToString(),  
+                                    reader["ItemCode"].ToString(),
                                     reader["ItemName"].ToString(),
                                     reader["Category"].ToString(),
                                     reader["LocationFound"].ToString(),
@@ -121,7 +122,7 @@ namespace LostandFoundProject.USER_DASHBOARD
                             }
                         }
                     }
-                }   
+                }
             }
             catch (Exception ex)
             {
@@ -259,14 +260,64 @@ namespace LostandFoundProject.USER_DASHBOARD
             }
         }
 
-        
-    }
-    
-    public static class UserSession
-    {
-        public static string Email { get; set; }
-        public static string FullName { get; set; }
-        public static string ContactNumber { get; set; }
+        public void CheckAdminNotifications()
+        {
+            string connString = @"Data Source=.\SQLEXPRESS;Initial Catalog=LostandFoundClone;Integrated Security=True;TrustServerCertificate=True;";
+            string query = @"SELECT COUNT(*) FROM AbuseReports 
+                     WHERE ReportedUser = @Email AND Status = 'Rejected'";
 
+            using (SqlConnection conn = new SqlConnection(connString))
+            {
+                conn.Open();
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@Email", UserSession.Email ?? "");
+                    int count = (int)cmd.ExecuteScalar();
+                    hasAdminNotice = count > 0;
+                }
+            }
+
+            picBellIcon.Invalidate();
+        }
+        private bool hasAdminNotice = false;
+
+        private void pictureBox1_Paint(object sender, PaintEventArgs e)
+        {
+            if (!hasAdminNotice) return;
+
+            // Smooth anti-aliased red circle at the top-right corner of the bell
+            e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            int dotSize = 10;
+            int x = picBellIcon.Width - dotSize - 2;
+            int y = 2;
+
+            using (SolidBrush redBrush = new SolidBrush(Color.FromArgb(220, 53, 69)))
+            {
+                e.Graphics.FillEllipse(redBrush, x, y, dotSize, dotSize);
+            }
+
+            // Optional thin white outline so the dot pops against the bell
+            using (Pen whitePen = new Pen(Color.White, 1.5f))
+            {
+                e.Graphics.DrawEllipse(whitePen, x, y, dotSize, dotSize);
+            }
+        }
+
+        private void picBellIcon_Click(object sender, EventArgs e)
+        {
+            UserTrackReport noticePage = new UserTrackReport(UserSession.Email);
+            noticePage.Dock = DockStyle.Fill;
+
+            if (this.ParentForm is User_dashboard dashboard)
+            {
+                Control[] found = dashboard.Controls.Find("pnlUserContent", true);
+                if (found.Length > 0 && found[0] is Panel pnlUserContent)
+                {
+                    pnlUserContent.Controls.Clear();
+                    pnlUserContent.Controls.Add(noticePage);
+                    noticePage.BringToFront();
+                }
+            }
+        }
     }
 }

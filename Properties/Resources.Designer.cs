@@ -243,6 +243,16 @@ namespace LostandFoundProject.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap icons8_bell_50 {
+            get {
+                object obj = ResourceManager.GetObject("icons8-bell-50", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap icons8_camera_100 {
             get {
                 object obj = ResourceManager.GetObject("icons8-camera-100", resourceCulture);
@@ -276,6 +286,16 @@ namespace LostandFoundProject.Properties {
         internal static System.Drawing.Bitmap icons8_playlist_48 {
             get {
                 object obj = ResourceManager.GetObject("icons8-playlist-48", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap icons8_warning_80 {
+            get {
+                object obj = ResourceManager.GetObject("icons8-warning-80", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

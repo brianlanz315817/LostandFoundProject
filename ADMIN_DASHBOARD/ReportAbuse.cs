@@ -13,7 +13,7 @@ namespace LostandFoundProject.ADMIN_DASHBOARD
 {
     public partial class ReportAbuse : UserControl
     {
-        private string connString = @"Data Source=DESKTOP-R6BHOJE\SQLEXPRESS;Initial Catalog=LostandFoundDB_Clone;Integrated Security=True;TrustServerCertificate=True;";
+        private string connString = @"Data Source=.\SQLEXPRESS;Initial Catalog=LostandFoundClone;Integrated Security=True;TrustServerCertificate=True;";
 
         public ReportAbuse()
         {
@@ -31,7 +31,7 @@ namespace LostandFoundProject.ADMIN_DASHBOARD
                 {
                     string query = @"SELECT ReportCode, ReportType, Description, ReporterEmail, DateSubmitted, Status 
                                      FROM AbuseReports 
-                                     WHERE Status IN ('Pending', 'Open') 
+                                     WHERE Status = 'Appeal'
                                      ORDER BY ReportID DESC";
 
                     using (SqlCommand cmd = new SqlCommand(query, conn))
@@ -42,7 +42,7 @@ namespace LostandFoundProject.ADMIN_DASHBOARD
                         {
                             while (reader.Read())
                             {
-                                string statusDisplay = reader["Status"].ToString() == "Pending" ? "Open" : reader["Status"].ToString();
+                                string statusDisplay = reader["Status"].ToString();
 
                                 dtgReports.Rows.Add(
                                     reader["ReportCode"].ToString(),
@@ -70,7 +70,7 @@ namespace LostandFoundProject.ADMIN_DASHBOARD
                 using (SqlConnection conn = new SqlConnection(connString))
                 {
                     conn.Open();
-                    using (SqlCommand cmdOpen = new SqlCommand("SELECT COUNT(*) FROM AbuseReports WHERE Status IN ('Pending', 'Open')", conn))
+                    using (SqlCommand cmdOpen = new SqlCommand("SELECT COUNT(*) FROM AbuseReports WHERE Status = 'Appeal'", conn))
                         lblOpen.Text = cmdOpen.ExecuteScalar().ToString();
 
                     using (SqlCommand cmdReview = new SqlCommand("SELECT COUNT(*) FROM AbuseReports WHERE Status = 'Under Review'", conn))
@@ -281,7 +281,7 @@ namespace LostandFoundProject.ADMIN_DASHBOARD
 
         private void btnOpenTab_Click_1(object sender, EventArgs e)
         {
-            LoadReportsByTab("Open");
+            LoadOpenReports();
         }
 
         private void btnReview_Click(object sender, EventArgs e)
@@ -296,18 +296,71 @@ namespace LostandFoundProject.ADMIN_DASHBOARD
 
         private void btnDismiss_Click(object sender, EventArgs e)
         {
-            UpdateReportStatus("Dismiss", $"Report {selectedReportCode} has been dismissed and moved to Resolved.");
+            if (string.IsNullOrEmpty(selectedReportCode)) return;
+
+            using (SqlConnection conn = new SqlConnection(connString))
+            {
+                conn.Open();
+                string query = @"UPDATE AbuseReports 
+                         SET Status = 'Dismissed' 
+                         WHERE ReportedUser = (SELECT ReportedUser FROM AbuseReports WHERE ReportCode = @ReportCode)
+                           AND Status IN ('Rejected', 'Acknowledged', 'Appeal')";
+
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@ReportCode", selectedReportCode);
+                    cmd.ExecuteNonQuery();
+                }
+            }
+
+            RefreshCurrentView();
         }
 
         private void btnUnderReview_Click(object sender, EventArgs e)
         {
-            UpdateReportStatus("Under Review", $"Report {selectedReportCode} is now marked as Under Review.");
+            if (string.IsNullOrEmpty(selectedReportCode)) return;
+
+            using (SqlConnection conn = new SqlConnection(connString))
+            {
+                conn.Open();
+                string query = "UPDATE AbuseReports SET Status = 'Under Review' WHERE ReportCode = @ReportCode";
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@ReportCode", selectedReportCode);
+                    cmd.ExecuteNonQuery();
+                }
+            }
+
+            RefreshCurrentView();
         }
 
         private void btnRejectWarn_Click(object sender, EventArgs e)
         {
-            UpdateReportStatus("Rejected", $"Report {selectedReportCode} has been rejected, user warned, and moved to Resolved.");
+            if (string.IsNullOrEmpty(selectedReportCode)) return;
 
+            using (SqlConnection conn = new SqlConnection(connString))
+            {
+                conn.Open();
+                string query = "UPDATE AbuseReports SET Status = 'Rejected' WHERE ReportCode = @ReportCode";
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@ReportCode", selectedReportCode);
+                    cmd.ExecuteNonQuery();
+                }
+            }
+
+            RefreshCurrentView();
+
+        }
+        private void RefreshCurrentView()
+        {
+            selectedReportCode = null;
+            lblDetailTitle.Text = "No report selected";
+            lblDetailSub.Text = "Click a report row above to view its details.";
+
+            // Reload whichever tab is currently active (e.g., LoadOpenReports() if on Appeal Reports)
+            LoadOpenReports();
+            UpdateCounters();
         }
     }
 }

@@ -14,7 +14,7 @@ namespace LostandFoundProject
 {
     public partial class LostItems : UserControl
     {
-        string connString = @"Data Source=DESKTOP-R6BHOJE\SQLEXPRESS;Initial Catalog=LostandFoundDB_Clone;Integrated Security=True;TrustServerCertificate=True;";
+        string connString = @"Data Source=.\SQLEXPRESS;Initial Catalog=LostandFoundClone;Integrated Security=True;TrustServerCertificate=True;";
 
         private int itemCounter = 1;
         private string uploadedImagePath = string.Empty;

@@ -83,9 +83,9 @@
             this.label1.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(8, 6);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(105, 20);
+            this.label1.Size = new System.Drawing.Size(117, 20);
             this.label1.TabIndex = 0;
-            this.label1.Text = "Open Reports";
+            this.label1.Text = "Appeal Reports";
             // 
             // lblOpen
             // 
@@ -289,7 +289,7 @@
             this.btnOpenTab.Name = "btnOpenTab";
             this.btnOpenTab.Size = new System.Drawing.Size(185, 38);
             this.btnOpenTab.TabIndex = 0;
-            this.btnOpenTab.Text = "Open";
+            this.btnOpenTab.Text = "Appeal Reports";
             this.btnOpenTab.UseVisualStyleBackColor = false;
             this.btnOpenTab.Click += new System.EventHandler(this.btnOpenTab_Click_1);
             // 
@@ -355,12 +355,11 @@
             // 
             this.lblDetailSub.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDetailSub.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            this.lblDetailSub.Location = new System.Drawing.Point(16, 49);
+            this.lblDetailSub.Location = new System.Drawing.Point(16, 42);
             this.lblDetailSub.Name = "lblDetailSub";
             this.lblDetailSub.Size = new System.Drawing.Size(328, 40);
             this.lblDetailSub.TabIndex = 1;
-            this.lblDetailSub.Text = "Claimant: Xavier Louise Roslin · Item: Sony Headset 1000XM5 · Proof photo does no" +
-    "t match the item.";
+            this.lblDetailSub.Text = "Click a report row above to view its details.";
             // 
             // lblDetailTitle
             // 
@@ -369,9 +368,9 @@
             this.lblDetailTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
             this.lblDetailTitle.Location = new System.Drawing.Point(14, 12);
             this.lblDetailTitle.Name = "lblDetailTitle";
-            this.lblDetailTitle.Size = new System.Drawing.Size(288, 30);
+            this.lblDetailTitle.Size = new System.Drawing.Size(196, 30);
             this.lblDetailTitle.TabIndex = 0;
-            this.lblDetailTitle.Text = "RPT-0003 · Suspicious claim\t";
+            this.lblDetailTitle.Text = "No report selected\t";
             // 
             // lblTitle
             // 

@@ -227,6 +227,13 @@
     <Compile Include="ADMIN_DASHBOARD\Verification.Designer.cs">
       <DependentUpon>Verification.cs</DependentUpon>
     </Compile>
+    <Compile Include="UserSession.cs" />
+    <Compile Include="UserTrackReport.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserTrackReport.Designer.cs">
+      <DependentUpon>UserTrackReport.cs</DependentUpon>
+    </Compile>
     <Compile Include="USER_DASHBOARD\logout2.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -314,6 +321,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ADMIN_DASHBOARD\Verification.resx">
       <DependentUpon>Verification.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserTrackReport.resx">
+      <DependentUpon>UserTrackReport.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="USER_DASHBOARD\logout2.resx">
       <DependentUpon>logout2.cs</DependentUpon>
@@ -478,6 +488,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\icons8-back-48%281%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icons8-warning-80.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icons8-bell-50.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="packages\Microsoft.Data.SqlClient.SNI.8.0.0\build\net462\Microsoft.Data.SqlClient.SNI.targets" Condition="Exists('packages\Microsoft.Data.SqlClient.SNI.8.0.0\build\net462\Microsoft.Data.SqlClient.SNI.targets')" />
